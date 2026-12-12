@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>DevSpace</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 class="logo" id="logo-el"><p>DevSpace</p></h1>
+      <div class="topbar-controls">
+        <button id="theme-btn">🌙</button>
+        <!-- <button id="settings">⚙️</button> -->
+      </div>
+    </header>
+
+    <div id="add-wdg"></div>
+
+    <main>
+      <section class="widget" id="todo-widget">
+        <div class="widget-header">
+          <h2>To-Do List</h2>
+          <button id="close-wdg" class="close-widget">✖</button>
+        </div>
+        <div class="widget-content">
+          <ul id="todo-list"></ul>
+          <div>
+            <input
+              id="task-input"
+              type="text"
+              placeholder="Write task here"
+              aria-label="task"
+            />
+            <button id="add-task">Add TASK</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="widget" id="weather-widget">
+        <div class="widget-header">
+          <h2>Weather</h2>
+          <button class="close-widget">✖</button>
+        </div>
+        <div class="search-bar">
+          <input type="text" id="city-input" placeholder="Enter city name..." />
+          <button id="search-btn">Search</button>
+          <button id="location-btn">Use My Location</button>
+        </div>
+        <div id="error-msg" class="error" hidden></div>
+        <div id="current-weather" class="widget-content" hidden>
+          <h2 id="city-name"></h2>
+          <p id="temperature"></p>
+          <p id="condition"></p>
+          <p id="wind"></p>
+        </div>
+        <div id="forecast" class="forecast-grid" hidden></div>
+      </section>
+
+      <section class="widget" id="tip-widget">
+        <div class="widget-header">
+          <h2>Coding Tip of the Day</h2>
+          <button class="close-widget">✖</button>
+        </div>
+        <div id="tip-error-msg" class="tip-error" hidden></div>
+        <div class="widget-content">
+          <p id="tip-title">Tip or advice goes here...</p>
+          <p id="tip-author"></p>
+          <p id="tip-summary"></p>
+          <p id="tip-read-more"></p>
+        </div>
+      </section>
+
+      <section class="widget" id="quote-widget">
+        <div class="widget-header">
+          <h2>Daily Quote</h2>
+          <button class="close-widget">✖</button>
+        </div>
+        <div id="quote-error-msg" type="text" class="quote-error" hidden></div>
+        <div class="widget-content">
+          <blockquote id="quote-text">“Inspirational quote here...”</blockquote>
+          <p id="quote-author"></p>
+          <p id="quote-category"></p>
+          <p id="quote-date"></p>
+        </div>
+      </section>
+
+      <section class="widget" id="notes-widget">
+        <div class="widget-header">
+          <h2>Notes</h2>
+          <button class="close-widget">✖</button>
+        </div>
+        <div class="widget-content">
+          <textarea
+            name="text"
+            placeholder="Write your note  here..."
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="widget" id="github-widget">
+        <div class="widget-header">
+          <h2>Calculator</h2>
+          <button class="close-widget">✖</button>
+        </div>
+        <div class="widget-contnt">
+          <div class="body">
+            <div class="calculator">
+              <input type="text" id="display" readonly placeholder="0" />
+              <div class="buttons">
+                <button class="action" onclick="clearDisplay()">C</button>
+                <button class="action" onclick="deleteLast()">DEL</button>
+                <button class="operator" onclick="appendValue('/')">÷</button>
+                <button class="operator" onclick="appendValue('*')">×</button>
+
+                <button id="button" onclick="appendValue('7')">7</button>
+                <button id="button" onclick="appendValue('8')">8</button>
+                <button id="button" onclick="appendValue('9')">9</button>
+                <button class="operator" onclick="appendValue('-')">−</button>
+
+                <button id="button" onclick="appendValue('4')">4</button>
+                <button id="button" onclick="appendValue('5')">5</button>
+                <button id="button" onclick="appendValue('6')">6</button>
+                <button class="operator" onclick="appendValue('+')">+</button>
+
+                <button id="button" onclick="appendValue('1')">1</button>
+                <button id="button" onclick="appendValue('2')">2</button>
+                <button id="button" onclick="appendValue('3')">3</button>
+                <button class="operator" onclick="calculate()">=</button>
+
+                <button id="button" class="zero" onclick="appendValue('0')">
+                  0
+                </button>
+                <button id="button" onclick="appendValue('.')">.</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <p class="yusman">Built by <span>Yusman</span></p>
+      </div>
+      <div class="link">
+        <a href="#">MY PORTFOLIO</a>
+        <a href="#">GitHub</a>
+        <a href="#">Linkedin</a>
+      </div>
+    </footer>
+    <script src="index.js"></script>
+  </body>
+</html>
